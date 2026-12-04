@@ -1,0 +1,23 @@
+/* TOKCOFFEE — downloadapp.css */
+.app-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(28px, 5vw, 64px); }
+.app-hero h1 { font-size: clamp(2.4rem, 1.2rem + 4vw, 4.8rem); margin: 18px 0; }
+.app-hero p { font-size: var(--step-1); line-height: 1.4; color: var(--ink-soft); max-width: 34ch; margin-bottom: 28px; }
+.stores { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; align-items: center; }
+.store { position: relative; display: block; opacity: 0.55; filter: grayscale(1); }
+.store img { height: 48px; width: auto; }
+.stores small { font-weight: 600; color: var(--ink-soft); }
+
+.phone { position: relative; width: min(100%, 300px); margin-inline: auto; background: var(--ink); border: var(--line); border-radius: 44px; padding: 10px; box-shadow: var(--shadow-lg); }
+.phone img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 34px; background: var(--foam); }
+.phone--tilt { rotate: 4deg; }
+.phone-wrap { position: relative; display: grid; place-items: center; padding: 28px 0; background: var(--mustard) radial-gradient(rgba(42, 26, 18, 0.16) 1.5px, transparent 1.5px) 0 0 / 22px 22px; border: var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); overflow: hidden; }
+
+.mockup { width: min(78%, 300px); height: auto; border-radius: 28px; rotate: 3deg; box-shadow: var(--shadow); border: var(--line); }
+.howto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.steps { list-style: none; padding: 0; display: grid; gap: 12px; }
+.step { display: flex; align-items: center; gap: 16px; width: 100%; padding: 14px 18px; text-align: left; background: var(--white); border: var(--line); border-radius: var(--r-md); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; font-weight: 600; font-size: 1.05rem; transition: background-color 0.15s, transform 0.12s; }
+.step:hover { transform: translateX(4px); }
+.step__n { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--foam); border: var(--line); border-radius: 50%; font-family: var(--font-display); font-weight: 800; }
+.step[aria-pressed="true"] { background: var(--mustard); }
+.step[aria-pressed="true"] .step__n { background: var(--ink); color: var(--paper); }
+@media (max-width: 880px) { .app-hero, .howto { grid-template-columns: 1fr; } .phone-wrap { order: -1; } .howto .phone-wrap { order: 0; } }

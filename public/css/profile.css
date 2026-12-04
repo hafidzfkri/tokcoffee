@@ -1,0 +1,18 @@
+/* TOKCOFFEE — profile.css (pengganti Tailwind CDN) */
+.profile { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 64px); align-items: start; padding-block: clamp(24px, 5vw, 56px) 0; }
+
+/* form */
+.pform { background: var(--white); border: var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: clamp(22px, 4vw, 44px); }
+.pform h1 { font-size: var(--step-2); margin-bottom: 6px; }
+.pform__lead { color: var(--ink-soft); margin-bottom: 24px; }
+.pform .alert { margin-bottom: 22px; }
+.pform .btn { margin-top: 28px; min-height: 54px; }
+.pform .field + .field { margin-top: 20px; }
+
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choice label { position: relative; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; inset: 0; }
+.choice span { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; background: var(--white); border: var(--line); border-radius: var(--r-sm); font-weight: 700; transition: background-color 0.15s, box-shadow 0.15s; box-shadow: 3px 3px 0 var(--foam); }
+.choice input:checked + span { background: var(--mustard); box-shadow: 3px 3px 0 var(--ink); }
+.choice input:focus-visible + span { outline: 3px solid var(--pandan); outline-offset: 3px; }
+@media (max-width: 880px) { .profile { grid-template-columns: 1fr; }  }

@@ -1,0 +1,93 @@
+/* ==========================================================================
+   TOKCOFFEE — auth.css (login & register)
+   Split-screen: form di kiri, "meja kafe" berisi kartu foto menu di kanan.
+   ========================================================================== */
+.auth { background: var(--paper); }
+.auth__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: 100vh; }
+
+/* ----- sisi form ----- */
+.auth__panel { display: flex; flex-direction: column; padding: clamp(20px, 4vw, 40px) clamp(20px, 5vw, 64px); }
+.auth__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.auth__top img { height: 30px; width: auto; }
+.auth__back { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; text-decoration: none; padding: 8px 14px 8px 10px; border-radius: 999px; }
+.auth__back:hover { background: var(--foam); }
+.auth__main { flex: 1; display: grid; align-content: center; width: min(100%, 440px); margin-inline: auto; padding-block: 40px; }
+.auth__eyebrow { margin-bottom: 14px; }
+.auth__main h1 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.1rem); margin-bottom: 12px; }
+.auth__lead { color: var(--ink-soft); margin-bottom: 28px; max-width: 38ch; }
+.auth__form .btn { margin-top: 24px; min-height: 56px; font-size: 1.05rem; }
+.auth__switch { margin-top: 28px; text-align: center; color: var(--ink-soft); }
+.auth__switch a { color: var(--ink); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--mustard); }
+.auth__switch a:hover { background: var(--mustard); text-decoration: none; }
+.auth__legal { margin-top: 18px; font-size: var(--step--1); color: var(--ink-soft); text-align: center; }
+.auth__legal a { text-underline-offset: 3px; }
+.auth__alert { margin-bottom: 20px; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: 0.95rem; }
+
+/* checkbox kustom */
+.check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
+.check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.check__box { width: 24px; height: 24px; border: var(--line); border-radius: 8px; background: var(--white); display: grid; place-items: center; transition: background-color 0.15s; }
+.check__box svg { width: 16px; height: 16px; stroke-width: 3.2; opacity: 0; transform: scale(0.5); transition: 0.15s; }
+.check input:checked + .check__box { background: var(--mustard); }
+.check input:checked + .check__box svg { opacity: 1; transform: none; }
+.check input:focus-visible + .check__box { outline: 3px solid var(--pandan); outline-offset: 3px; }
+
+/* indikator kekuatan password */
+.meter { display: grid; gap: 6px; margin-top: 4px; }
+.meter__bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.meter__bar span { height: 8px; border: 2px solid var(--ink); border-radius: 99px; background: var(--white); transition: background-color 0.2s; }
+.meter[data-level="1"] span:nth-child(-n+1) { background: var(--velvet); }
+.meter[data-level="2"] span:nth-child(-n+2) { background: var(--mustard); }
+.meter[data-level="3"] span:nth-child(-n+3) { background: var(--matcha); }
+.meter[data-level="4"] span { background: var(--pandan); }
+.meter__label { font-size: var(--step--1); color: var(--ink-soft); font-weight: 600; }
+
+/* ----- sisi visual ----- */
+.auth__visual {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--mustard);
+  background-image: radial-gradient(rgba(42, 26, 18, 0.16) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  border-left: var(--line);
+  display: grid; grid-template-rows: auto 1fr auto; padding: clamp(24px, 4vw, 48px);
+}
+.auth__chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.auth__stage { position: relative; width: min(100%, 460px, 48vh * 1.1); aspect-ratio: 1 / 1.05; margin: 20px auto; align-self: center; }
+
+.snap {
+  position: absolute; width: 50%; margin: 0;
+  background: var(--ink); border: var(--line); border-radius: 22px; box-shadow: var(--shadow-lg);
+  overflow: hidden; transform: rotate(var(--rot)) translate(var(--tx, 0), var(--ty, 0));
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+  animation: snap-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  animation-delay: var(--delay);
+}
+.snap img { width: 100%; height: auto; aspect-ratio: 4 / 4.4; object-fit: cover; }
+.snap figcaption {
+  display: flex; flex-direction: column; gap: 0; line-height: 1.2;
+  padding: 8px 12px; background: var(--paper); border-top: var(--line);
+  font-family: var(--font-display); font-weight: 800; font-size: 0.95rem;
+}
+.snap figcaption span { font-family: var(--font-body); font-weight: 600; color: var(--ink-soft); font-size: 0.85rem; }
+.snap--a { --rot: -6deg; --delay: 0.15s; left: -2%; top: 0; }
+.snap--b { --rot: 6deg; --delay: 0.35s; right: -2%; top: 5%; }
+.snap--c { --rot: -2deg; --delay: 0.55s; left: 30%; bottom: -2%; z-index: 2; width: 46%; }
+.snap--b figcaption { align-items: flex-end; text-align: right; }
+.auth__stage:hover .snap--a { --tx: -10px; --rot: -10deg; }
+.auth__stage:hover .snap--b { --tx: 10px; --rot: 9deg; }
+.auth__stage:hover .snap--c { --ty: -8px; --rot: 0deg; }
+@keyframes snap-in {
+  from { opacity: 0; transform: translateY(-80px) rotate(calc(var(--rot) * 3)) scale(0.9); }
+  to   { opacity: 1; transform: rotate(var(--rot)); }
+}
+
+.auth__quote { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1.02; letter-spacing: -0.03em; max-width: 16ch; }
+.auth__quote small { display: block; margin-top: 12px; font-family: var(--font-body); font-weight: 600; font-size: 1rem; letter-spacing: 0; line-height: 1.4; max-width: 34ch; opacity: 0.85; }
+
+/* ----- responsif ----- */
+@media (max-width: 960px) {
+  .auth__grid { grid-template-columns: 1fr; }
+  .auth__visual { display: none; }
+  .auth__panel { background-image: linear-gradient(var(--mustard), var(--mustard)); background-size: 100% 10px; background-repeat: no-repeat; }
+}

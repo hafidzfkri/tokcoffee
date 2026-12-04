@@ -1,0 +1,31 @@
+/* TOKCOFFEE — aboutus.css */
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.story__text { position: sticky; top: 112px; }
+.story__text h2 { font-size: var(--step-3); margin-bottom: 20px; }
+.story__text p { font-size: var(--step-0); line-height: 1.7; color: var(--ink-soft); max-width: 60ch; }
+.story__text p + p { margin-top: 1em; }
+.story__stats { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+.gallery { columns: 2; column-gap: 14px; }
+.gallery figure { margin: 0 0 14px; border: var(--line); border-radius: var(--r-md); overflow: hidden; box-shadow: 3px 3px 0 var(--ink); break-inside: avoid; background: var(--foam); }
+.gallery img { width: 100%; height: auto; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.gallery figure:hover img { transform: scale(1.04); }
+.gallery figure:nth-child(2n) { rotate: 0.8deg; }
+.gallery figure:nth-child(2n+1) { rotate: -0.8deg; }
+
+.expertise { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.xp { grid-column: span 2; display: flex; flex-direction: column; background: var(--white); border: var(--line); border-radius: var(--r-md); box-shadow: var(--shadow); overflow: hidden; }
+.xp:nth-child(4), .xp:nth-child(5) { grid-column: span 3; }
+.xp img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: var(--line); }
+.xp div { padding: 16px 18px 20px; }
+.xp h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.xp p { color: var(--ink-soft); font-size: 0.95rem; }
+
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.person { background: var(--white); border: var(--line); border-radius: var(--r-md); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+.person img { width: 100%; height: auto; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: top; border-bottom: var(--line); }
+.person__body { padding: 20px 22px 24px; display: grid; gap: 8px; }
+.person h3 { font-size: 1.5rem; }
+.person p { color: var(--ink-soft); line-height: 1.55; font-size: 0.97rem; }
+@media (max-width: 960px) { .story { grid-template-columns: 1fr; } .people { grid-template-columns: 1fr; } .expertise { grid-template-columns: repeat(2, minmax(0, 1fr)); } .xp, .xp:nth-child(4), .xp:nth-child(5) { grid-column: span 1; } .xp:last-child { grid-column: span 2; } }
+@media (max-width: 520px) { .expertise { grid-template-columns: 1fr; } .xp:last-child { grid-column: auto; } }

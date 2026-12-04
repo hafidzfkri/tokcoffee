@@ -9,7 +9,7 @@ RUN npm run build
 FROM dunglas/frankenphp:1-php8.3-alpine
 WORKDIR /app
 
-RUN install-php-extensions pdo_mysql pdo_sqlite bcmath
+RUN install-php-extensions pdo_mysql pdo_pgsql pdo_sqlite bcmath
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY composer.json composer.lock ./

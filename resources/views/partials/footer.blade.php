@@ -19,7 +19,7 @@
             <div>
                 <h4>Customer Center</h4>
                 <address>
-                    <span>Gedung Pixel Prime, Lantai 7, Ruang 707<br>Jl. Teknokratika No. 88, Cybernesia, Databytes, Digitalaya 12345</span>
+                    <span>Jl. Pemuda No. 88, Sekayu<br>Semarang Tengah, Jawa Tengah 50132</span>
                     <a href="tel:+6285177889900">0851-7788-9900 (WA &amp; Call)</a>
                     <a href="mailto:hellotokcoffee@gmail.com">hellotokcoffee@gmail.com</a>
                 </address>
@@ -34,8 +34,8 @@
                     <li><a href="https://www.linkedin.com/in/m-hafidz-hazimulfikri-bb5513344/" target="_blank" rel="noopener">LinkedIn</a></li>
                 </ul>
                 <p class="footer__complaint">
-                    <strong>Emotional Support Complaints</strong>
-                    Directorate of Unspoken Feelings and Mixed Signals, Ministry of Mutual Confusion &amp; Unclear Intentions.
+                    <strong>Layanan Pelanggan</strong>
+                    Buka setiap hari pukul 08.00 – 22.00 WIB untuk kritik, saran, dan kemitraan.
                 </p>
             </div>
         </div>
